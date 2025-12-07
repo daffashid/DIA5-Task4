@@ -1,0 +1,44 @@
+<p>auth-form works!</p>
+<h3>Daftar Pengguna Baru (Username & Email) {{title}}</h3>
+
+ <!-- Form Pendaftaran Pengguna Baru -->
+    <div>
+        <h2>Daftar Pengguna Baru (Username & Email)</h2>
+        
+        <form [formGroup]="addUserForm" (ngSubmit)="submitForm()">
+            
+            <!-- Username Input -->
+            <div>
+                <label for="username">Username</label>
+                <input id="username" type="text" formControlName="username">
+                <!-- Validation Message -->
+                <div *ngIf="addUserForm.get('username')?.invalid && addUserForm.get('username')?.touched">
+                    Username wajib diisi.
+                </div>
+            </div>
+            
+            <br>
+            
+            <!-- Email Input -->
+            <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" formControlName="email">
+                <!-- Validation Messages -->
+                <div *ngIf="addUserForm.get('email')?.hasError('required') && addUserForm.get('email')?.touched">
+                    Email wajib diisi.
+                </div>
+                <div *ngIf="addUserForm.get('email')?.hasError('email') && addUserForm.get('email')?.touched">
+                    Format email tidak valid.
+                </div>
+            </div>
+
+            <br>
+
+            <!-- Submit Button -->
+            <div>
+                <button type="submit" [disabled]="addUserForm.invalid">
+                   Add User
+                </button>
+            </div>
+        </form>
+    </div>

@@ -1,0 +1,13 @@
+<p>register works!</p>
+<ul>
+    <li *ngFor="let u of users">
+        <span class="user-id">{{ u.id }}</span>
+        <span class="username-display">{{ u.username }}</span>
+        <span class="separator">---</span>
+        <span class="email-display">{{ u.email | lowercase }}</span>
+        <button (click)="updateUser(u.id)">Update User</button> 
+        <button (click)="deleteUser(u.id)">Delete User</button>
+    </li>
+</ul>
+<app-auth-form (formSubmitted) = "postUser($event)"></app-auth-form>
+<button (click)="logout()">logout</button>

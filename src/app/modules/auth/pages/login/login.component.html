@@ -1,0 +1,13 @@
+<p>login works!</p>
+<form [formGroup]="form" (ngSubmit)="login()">
+    <input type="text" formControlName="username" placeholder="Username" />
+    <p *ngIf="form.controls.username.invalid && form.controls.username.touched">
+        Username Tidak Valid
+    </p>
+
+    <input type="email" formControlName="email" placeholder="Email" />
+    <p *ngIf="form.controls.email.invalid && form.controls.email.touched">
+        Username Tidak Valid
+    </p>
+    <button type="submit" [disabled]="form.invalid">Login</button>
+</form>
