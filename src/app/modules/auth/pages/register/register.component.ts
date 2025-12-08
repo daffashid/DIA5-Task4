@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { FormGroup, Validators, FormBuilder } from '@angular/forms';
+import { FormGroup, Validators, FormBuilder, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-register',
@@ -9,70 +9,16 @@ import { FormGroup, Validators, FormBuilder } from '@angular/forms';
   styleUrls: ['./register.component.css']
 })
 export class RegisterComponent {
-constructor(
-  private router: Router, 
-  private authService: AuthService, ) 
-  {
-  }
+constructor(private router: Router) {
+ }
 
-  private updatedData = { username: 'updateduser', email: 'update@example.com' };
-  users: any[] = [];
-
-  ngOnInit() {
-    this.authService.getUser().subscribe((data: any) => {
-      this.users = data;
+ form = new FormGroup({
+      username: new FormControl('', Validators.required),
+      email: new FormControl('',[Validators.required, Validators.email]),
     });
-  }
-  
 
-  postUser(formData:{ username: string; email: string }) {
-    
-    const userPayload = {
-      username: formData.username,
-      email: formData.email,
-      name: { firstname: 'First', lastname: 'Last' }
-    };
-
-    this.authService.addUser(userPayload).subscribe({
-      next: (response) => {
-        const temp = { ...userPayload, id: this.users.length + 1 };
-        this.users.push(temp);
-        console.log('Pengguna berhasil ditambahkan:', response);
-      },
-      error: (err) => {
-        console.error('Gagal menambah pengguna:', err);
-      }
-    });
-  }
-
-  updateUser(id: number) {
-    this.authService.updateUser(id, this.updatedData).subscribe({
-      next: (response) => {
-        const index = this.users.findIndex(u => u.id === id);
-        if (index !== -1) {
-          this.users[index] = { ...this.users[index], ...this.updatedData };
-        }
-        console.log('Pengguna berhasil diperbarui:', response);
-      },
-      error: (err) => {
-        console.error('Gagal memperbarui pengguna:', err);
-      }
-    });
-  }
-
-  deleteUser(id: number) {
-    this.authService.deleteUser(id).subscribe({
-      next: (response) => {
-        this.users = this.users.filter(u => u.id !== id);
-        console.log('Pengguna berhasil dihapus:', response);
-      },
-      error: (err) => {
-        console.error('Gagal menghapus pengguna:', err);
-      }
-    });
-  }
-  logout() {
-    localStorage.removeItem('token');
-    this.router.navigate(['/auth/login']);
-  }
+register(){
+  console.log('Form submitted:', this.form.value);
+  return this.router.navigate(['auth/login']);
+}
 }
